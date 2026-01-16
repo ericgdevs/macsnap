@@ -23,12 +23,12 @@ Example: `- [ ] T012 [P] [US1] Implement SnapDetector in MacSnap/Services/SnapDe
 **Purpose**: Initialize the macOS app skeleton and repo scaffolding.
 
 - [ ] T001 Create Xcode project + targets (App + unit tests + integration tests) in MacSnap.xcodeproj
-- [ ] T002 [P] Add app entry point and menu bar wiring in MacSnap/App/MacSnapApp.swift
-- [ ] T003 [P] Implement status bar icon with "Settings…" and "Quit" actions in MacSnap/App/MenuBarController.swift
-- [ ] T004 [P] Create Settings window shell (no functionality yet) in MacSnap/UI/SettingsView.swift
-- [ ] T005 [P] Add logging utility wrapper (os_log) with runtime debug toggle in MacSnap/Services/Logging.swift
-- [ ] T006 [P] Add non-blocking notification/toast service abstraction in MacSnap/Services/NotificationService.swift
-- [ ] T007 Add basic app-wide error boundary helpers (catch/log/notify) in MacSnap/Services/ErrorHandling.swift
+- [X] T002 [P] Add app entry point and menu bar wiring in MacSnap/App/MacSnapApp.swift
+- [X] T003 [P] Implement status bar icon with "Settings…" and "Quit" actions in MacSnap/App/MenuBarController.swift
+- [X] T004 [P] Create Settings window shell (no functionality yet) in MacSnap/UI/SettingsView.swift
+- [X] T005 [P] Add logging utility wrapper (os_log) with runtime debug toggle in MacSnap/Services/Logging.swift
+- [X] T006 [P] Add non-blocking notification/toast service abstraction in MacSnap/Services/NotificationService.swift
+- [X] T007 Add basic app-wide error boundary helpers (catch/log/notify) in MacSnap/Services/ErrorHandling.swift
 
 ---
 
@@ -36,23 +36,23 @@ Example: `- [ ] T012 [P] [US1] Implement SnapDetector in MacSnap/Services/SnapDe
 
 **Purpose**: Core primitives that block all user stories (permissions, window/display access, domain models, pure layout engine).
 
-- [ ] T008 Implement settings model + defaults persisted to UserDefaults in MacSnap/Domain/Settings.swift
-- [ ] T009 Implement domain models (SnapIntent, LayoutGroup, WindowRef, DisplayId) in MacSnap/Domain/Models.swift
-- [ ] T010 Implement Accessibility permission checks and “open System Settings” affordance in MacSnap/Services/PermissionManager.swift
-- [ ] T011 Implement window enumeration (visible/standard windows, ignore minimized) in MacSnap/Services/WindowManager.swift
-- [ ] T012 Implement focused window detection in MacSnap/Services/WindowManager.swift
-- [ ] T013 Implement window frame read/write with retries/backoff for stubborn apps in MacSnap/Services/WindowManager.swift
-- [ ] T014 Implement display mapping: choose display by largest window intersection in MacSnap/Services/DisplayManager.swift
-- [ ] T015 Implement tiling rect computation from NSScreen.visibleFrame in MacSnap/Services/DisplayManager.swift
-- [ ] T016 Implement coordinate conversion helpers (AX ↔ screen coordinates) in MacSnap/Services/DisplayManager.swift
+- [X] T008 Implement settings model + defaults persisted to UserDefaults in MacSnap/Domain/Settings.swift
+- [X] T009 Implement domain models (SnapIntent, LayoutGroup, WindowRef, DisplayId) in MacSnap/Domain/Models.swift
+- [X] T010 Implement Accessibility permission checks and “open System Settings” affordance in MacSnap/Services/PermissionManager.swift
+- [X] T011 Implement window enumeration (visible/standard windows, ignore minimized) in MacSnap/Services/WindowManager.swift
+- [X] T012 Implement focused window detection in MacSnap/Services/WindowManager.swift
+- [X] T013 Implement window frame read/write with retries/backoff for stubborn apps in MacSnap/Services/WindowManager.swift
+- [X] T014 Implement display mapping: choose display by largest window intersection in MacSnap/Services/DisplayManager.swift
+- [X] T015 Implement tiling rect computation from NSScreen.visibleFrame in MacSnap/Services/DisplayManager.swift
+- [X] T016 Implement coordinate conversion helpers (AX ↔ screen coordinates) in MacSnap/Services/DisplayManager.swift
 
 ### Layout Engine (Pure) — Tests First
 
-- [ ] T017 [P] Define pure layout math helpers (split columns/rows, 2x2 grid) in MacSnap/Layout/LayoutMath.swift
-- [ ] T018 [P] Define deterministic pixel rounding utilities and remainder distribution rules in MacSnap/Layout/LayoutMath.swift
-- [ ] T019 [P] Write unit tests for LayoutMath splitting + pixel rounding in MacSnapTests/Layout/LayoutMathTests.swift
-- [ ] T020 Implement LayoutEngine contract (1/2/3/4 + no-op at 5+) in MacSnap/Layout/LayoutEngine.swift
-- [ ] T021 Write unit tests for LayoutEngine frames, non-overlap, determinism in MacSnapTests/Layout/LayoutEngineTests.swift
+- [X] T017 [P] Define pure layout math helpers (split columns/rows, 2x2 grid) in MacSnap/Layout/LayoutMath.swift
+- [X] T018 [P] Define deterministic pixel rounding utilities and remainder distribution rules in MacSnap/Layout/LayoutMath.swift
+- [X] T019 [P] Write unit tests for LayoutMath splitting + pixel rounding in MacSnapTests/Layout/LayoutMathTests.swift
+- [X] T020 Implement LayoutEngine contract (1/2/3/4 + no-op at 5+) in MacSnap/Layout/LayoutEngine.swift
+- [X] T021 Write unit tests for LayoutEngine frames, non-overlap, determinism in MacSnapTests/Layout/LayoutEngineTests.swift
 
 ### Integration Smoke Tests (Feasible)
 
