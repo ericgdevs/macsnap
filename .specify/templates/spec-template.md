@@ -77,6 +77,14 @@
 
 ## Requirements *(mandatory)*
 
+### Constitution Constraints (MacSnap) *(mandatory for this repo)*
+
+- Specs MUST explicitly confirm: no nested layouts, no Spaces manager, no macOS full-screen automation.
+- Specs MUST define behavior for >4 windows in a snap group as a strict no-op.
+- Specs MUST include performance targets (layout compute <50ms, end-to-end <150ms) and an event-driven approach (avoid polling).
+- Specs MUST include privacy constraints (local-only/no network; minimum permissions; no keystroke recording; avoid persisting/logging window titles beyond operational need).
+- Specs MUST include UX consistency rules when applicable (2 windows 50/50; 3 windows equal; 4 windows equal).
+
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.
   Fill them out with the right functional requirements.

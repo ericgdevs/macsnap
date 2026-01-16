@@ -3,7 +3,7 @@
 **Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
 **Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
-**Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/commands/plan.md` for the execution workflow.
+**Note**: This template is filled in by the `/speckit.plan` command. See `.github/agents/speckit.plan.agent.md` for the execution workflow.
 
 ## Summary
 
@@ -31,7 +31,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+### MacSnap Gates (from .specify/memory/constitution.md)
+
+- **Scope**: No nested layouts, no Spaces manager, no macOS full-screen automation.
+- **Group size**: Any behavior for >4 windows in a snap group MUST be a no-op.
+- **User control**: No background resizing; windows resize only on user-initiated snap.
+- **Determinism**: Same inputs MUST yield the same frames.
+- **Testing**: Layout engine changes MUST include unit tests; bug fixes MUST add regression tests; add integration tests for permissions/window enumeration where feasible.
+- **Privacy**: No network calls; request only Accessibility permissions; never record keystrokes; avoid persisting/logging window titles beyond operational need.
+- **Performance**: Target <50ms layout compute and <150ms end-to-end; prefer event-driven hooks; avoid heavy accessibility queries in hot loops.
+- **Reliability**: Zero crashes; all errors caught/logged and surfaced as non-blocking notifications.
 
 ## Project Structure
 
