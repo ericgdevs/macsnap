@@ -45,6 +45,7 @@ class MenuBarController {
         Log.debug("MenuBarController: Settings changed, restarting drag monitoring")
         
         // Restart drag monitoring to pick up new settings
+        dragMonitor?.stopMonitoring()
         dragMonitor = nil
         setupDragMonitoring()
         
@@ -67,9 +68,15 @@ class MenuBarController {
         // Create menu
         let menu = NSMenu()
         
-        menu.addItem(NSMenuItem(title: "Settings…", action: #selector(openSettings), keyEquivalent: ","))
+        let settingsItem = NSMenuItem(title: "Settings…", action: #selector(openSettings), keyEquivalent: ",")
+        settingsItem.target = self
+        menu.addItem(settingsItem)
+        
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(NSMenuItem(title: "Quit MacSnap", action: #selector(quit), keyEquivalent: "q"))
+        
+        let quitItem = NSMenuItem(title: "Quit MacSnap", action: #selector(quit), keyEquivalent: "q")
+        quitItem.target = self
+        menu.addItem(quitItem)
         
         statusItem?.menu = menu
     }

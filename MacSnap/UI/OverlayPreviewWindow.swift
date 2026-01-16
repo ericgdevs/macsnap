@@ -5,8 +5,8 @@ import SwiftUI
 class OverlayPreviewWindow: NSWindow {
     private var overlayView: OverlayView?
     
-    init(screen: NSScreen) {
-        super.init(
+    convenience init(screen: NSScreen) {
+        self.init(
             contentRect: screen.frame,
             styleMask: .borderless,
             backing: .buffered,

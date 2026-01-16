@@ -2,6 +2,10 @@ import Foundation
 import AppKit
 import ApplicationServices
 
+// Private API declaration for getting window ID from AXUIElement
+@_silgen_name("_AXUIElementGetWindow")
+func AXUIElementGetWindow(_ element: AXUIElement, _ windowID: UnsafeMutablePointer<CGWindowID>) -> AXError
+
 /// Manages window enumeration and manipulation via Accessibility API
 class WindowManager {
     static let shared = WindowManager()
@@ -55,7 +59,9 @@ class WindowManager {
         
         // Get window ID
         var windowId: CGWindowID = 0
-        let windowIdResult = _AXUIElementGetWindow(window as! AXUIElement, &windowId)
+        let windowIdResult = withUnsafeMutablePointer(to: &windowId) { windowIdPtr in
+            AXUIElementGetWindow(window as! AXUIElement, windowIdPtr)
+        }
         
         guard windowIdResult == .success else {
             return nil
@@ -125,8 +131,10 @@ class WindowManager {
     }
     
     private func attemptSetFrame(_ axWindow: AXUIElement, frame: CGRect) -> Bool {
-        let posValue = AXValueCreate(.cgPoint, &frame.origin as! UnsafeRawPointer)!
-        let sizeValue = AXValueCreate(.cgSize, &frame.size as! UnsafeRawPointer)!
+        var origin = frame.origin
+        var size = frame.size
+        let posValue = AXValueCreate(.cgPoint, &origin)!
+        let sizeValue = AXValueCreate(.cgSize, &size)!
         
         let posResult = AXUIElementSetAttributeValue(axWindow, kAXPositionAttribute as CFString, posValue)
         let sizeResult = AXUIElementSetAttributeValue(axWindow, kAXSizeAttribute as CFString, sizeValue)
@@ -153,7 +161,10 @@ class WindowManager {
         // Find matching window by ID
         for axWindow in windowArray {
             var windowId: CGWindowID = 0
-            if _AXUIElementGetWindow(axWindow, &windowId) == .success && windowId == windowRef.windowId {
+            let result = withUnsafeMutablePointer(to: &windowId) { windowIdPtr in
+                AXUIElementGetWindow(axWindow, windowIdPtr)
+            }
+            if result == .success && windowId == windowRef.windowId {
                 return axWindow
             }
         }

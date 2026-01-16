@@ -21,12 +21,12 @@ struct SettingsView: View {
         Form {
             Section(header: Text("Snapping").font(.headline)) {
                 Toggle("Enable drag snapping", isOn: $dragSnappingEnabled)
-                    .onChange(of: dragSnappingEnabled) { newValue in
+                    .onChange(of: dragSnappingEnabled) { _, newValue in
                         settings.dragSnappingEnabled = newValue
                     }
                 
                 Toggle("Show overlay preview", isOn: $overlayPreviewEnabled)
-                    .onChange(of: overlayPreviewEnabled) { newValue in
+                    .onChange(of: overlayPreviewEnabled) { _, newValue in
                         settings.overlayPreviewEnabled = newValue
                     }
             }
@@ -37,7 +37,7 @@ struct SettingsView: View {
                         .font(.subheadline)
                     
                     Slider(value: $snapSensitivity, in: 20...100, step: 10)
-                        .onChange(of: snapSensitivity) { newValue in
+                        .onChange(of: snapSensitivity) { _, newValue in
                             settings.snapSensitivity = newValue
                         }
                 }
@@ -45,12 +45,12 @@ struct SettingsView: View {
             
             Section(header: Text("Behavior").font(.headline)) {
                 Toggle("Maximize removes window from group", isOn: $maximizeRemovesFromGroup)
-                    .onChange(of: maximizeRemovesFromGroup) { newValue in
+                    .onChange(of: maximizeRemovesFromGroup) { _, newValue in
                         settings.maximizeRemovesFromGroup = newValue
                     }
                 
                 Toggle("Notify when snap is refused (>4 windows)", isOn: $notifyOnRefusal)
-                    .onChange(of: notifyOnRefusal) { newValue in
+                    .onChange(of: notifyOnRefusal) { _, newValue in
                         settings.notifyOnRefusal = newValue
                     }
             }

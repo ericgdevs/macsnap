@@ -56,7 +56,7 @@ Once the Xcode project is created:
 1. **General** tab:
    - Deployment Target: macOS 13.0
    - Bundle Identifier: `com.macsnap.MacSnap` (or match your organization)
-
+/Users/eric/Library/Developer/Xcode/DerivedData/XcodeProject-bnuosofynhswqccnieogryviuada/Index.noindex/Build/Products/Debug/
 2. **Signing & Capabilities**:
    - Enable App Sandbox: **No** (required for Accessibility API)
    - Or add entitlement: `com.apple.security.automation.apple-events`
