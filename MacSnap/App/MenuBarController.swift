@@ -137,6 +137,16 @@ class MenuBarController {
     private func handleDragEnd(window: WindowRef, frame: CGRect) {
         hideAllOverlays()
         
+        // Measure snap pipeline performance
+        let perfContext = Log.beginInterval("SnapPipeline")
+        defer { perfContext.end() }
+        
+        // Check if window still exists (may have been closed mid-drag)
+        if !windowManager.windowExists(window) {
+            Log.debug("Window \(window.windowId) disappeared mid-drag - safe no-op")
+            return
+        }
+        
         // Check permission
         guard permissionManager.hasAccessibilityPermission else {
             Log.warning("Accessibility permission missing - refusing snap")
@@ -200,8 +210,15 @@ class MenuBarController {
         for (windowId, targetFrame) in layout {
             let windowRef = WindowRef(windowId: windowId, pid: window.pid) // TODO: track PIDs properly
             
+            // Check if window still exists before resizing
+            if !windowManager.windowExists(windowRef) {
+                Log.debug("Window \(windowId) no longer exists - skipping resize")
+                groupManager.remove(windowId: windowId, fromDisplay: displayId)
+                continue
+            }
+            
             if !windowManager.setWindowFrame(windowRef, frame: targetFrame) {
-                Log.warning("Failed to set frame for window \(windowId)")
+                Log.warning("Failed to set frame for window \(windowId) - window may not support resizing")
             }
         }
         

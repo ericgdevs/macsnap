@@ -1,9 +1,11 @@
 import os.log
+import os.signpost
 
 /// Centralized logging utility using os_log
 enum Log {
     private static let subsystem = "com.macsnap.app"
     private static let logger = Logger(subsystem: subsystem, category: "general")
+    private static let signposter = OSSignposter(subsystem: subsystem, category: .pointsOfInterest)
     
     /// Runtime debug toggle (could be backed by UserDefaults)
     static var isDebugEnabled: Bool {
@@ -46,5 +48,30 @@ enum Log {
         } else {
             logger.critical("\(message, privacy: .public)")
         }
+    }
+    
+    // MARK: - Performance Instrumentation
+    
+    /// Performance measurement context
+    struct PerformanceContext {
+        fileprivate let state: OSSignpostIntervalState
+        fileprivate let name: StaticString
+        
+        func end() {
+            signposter.endInterval(name, state)
+        }
+    }
+    
+    /// Begin performance measurement interval
+    static func beginInterval(_ name: StaticString) -> PerformanceContext {
+        let state = signposter.beginInterval(name)
+        return PerformanceContext(state: state, name: name)
+    }
+    
+    /// Measure a synchronous operation
+    static func measure<T>(_ name: StaticString, _ operation: () throws -> T) rethrows -> T {
+        let context = beginInterval(name)
+        defer { context.end() }
+        return try operation()
     }
 }

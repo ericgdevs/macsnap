@@ -132,11 +132,11 @@ Example: `- [ ] T012 [P] [US1] Implement SnapDetector in MacSnap/Services/SnapDe
 
 **Purpose**: Reliability, performance, documentation, and CI.
 
-- [ ] T047 [P] Add structured error logging + os_signpost timings for snap pipeline in MacSnap/Services/Logging.swift
-- [ ] T048 Add performance guardrails: throttle overlay updates and avoid heavy AX queries in hot loops in MacSnap/Services/DragMonitor.swift
-- [ ] T049 Add “window disappeared mid-drag” handling (safe no-op + notify) in MacSnap/App/MenuBarController.swift
-- [ ] T050 Add “window cannot resize/move” handling (best-effort + notify) in MacSnap/Services/WindowManager.swift
-- [ ] T051 Add unit test for LayoutEngine strict no-op when group size is 5+ in MacSnapTests/Layout/LayoutEngineTests.swift
+- [X] T047 [P] Add structured error logging + os_signpost timings for snap pipeline in MacSnap/Services/Logging.swift
+- [X] T048 Add performance guardrails: throttle overlay updates and avoid heavy AX queries in hot loops in MacSnap/Services/DragMonitor.swift
+- [X] T049 Add “window disappeared mid-drag” handling (safe no-op + notify) in MacSnap/App/MenuBarController.swift
+- [X] T050 Add “window cannot resize/move” handling (best-effort + notify) in MacSnap/Services/WindowManager.swift
+- [X] T051 Add unit test for LayoutEngine strict no-op when group size is 5+ in MacSnapTests/Layout/LayoutEngineTests.swift
 - [ ] T052 Write README covering install/run, permissions, how snapping works, troubleshooting in README.md
 - [ ] T053 Add CHANGELOG and known limitations section in CHANGELOG.md
 - [ ] T054 Add GitHub Actions CI to build + run unit tests in .github/workflows/ci.yml

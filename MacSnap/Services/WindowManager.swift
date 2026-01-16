@@ -136,6 +136,11 @@ class WindowManager {
     
     // MARK: - Helpers
     
+    /// Check if a window still exists
+    func windowExists(_ windowRef: WindowRef) -> Bool {
+        return getAXWindow(for: windowRef) != nil
+    }
+    
     private func getAXWindow(for windowRef: WindowRef) -> AXUIElement? {
         let axApp = AXUIElementCreateApplication(windowRef.pid)
         var windows: CFTypeRef?
