@@ -1,5 +1,10 @@
 import Foundation
 
+/// Notification posted when settings change
+extension Notification.Name {
+    static let settingsDidChange = Notification.Name("MacSnap.settingsDidChange")
+}
+
 /// User preferences backed by UserDefaults
 class Settings {
     static let shared = Settings()
@@ -19,28 +24,47 @@ class Settings {
     
     var dragSnappingEnabled: Bool {
         get { defaults.object(forKey: Keys.dragSnappingEnabled) as? Bool ?? true }
-        set { defaults.set(newValue, forKey: Keys.dragSnappingEnabled) }
+        set {
+            defaults.set(newValue, forKey: Keys.dragSnappingEnabled)
+            notifyChange()
+        }
     }
     
     var overlayPreviewEnabled: Bool {
         get { defaults.object(forKey: Keys.overlayPreviewEnabled) as? Bool ?? true }
-        set { defaults.set(newValue, forKey: Keys.overlayPreviewEnabled) }
+        set {
+            defaults.set(newValue, forKey: Keys.overlayPreviewEnabled)
+            notifyChange()
+        }
     }
     
     /// Snap sensitivity in points (distance from edge to trigger snap zone)
     var snapSensitivity: Double {
         get { defaults.object(forKey: Keys.snapSensitivity) as? Double ?? 50.0 }
-        set { defaults.set(newValue, forKey: Keys.snapSensitivity) }
+        set {
+            defaults.set(newValue, forKey: Keys.snapSensitivity)
+            notifyChange()
+        }
     }
     
     var maximizeRemovesFromGroup: Bool {
         get { defaults.object(forKey: Keys.maximizeRemovesFromGroup) as? Bool ?? true }
-        set { defaults.set(newValue, forKey: Keys.maximizeRemovesFromGroup) }
+        set {
+            defaults.set(newValue, forKey: Keys.maximizeRemovesFromGroup)
+            notifyChange()
+        }
     }
     
     var notifyOnRefusal: Bool {
         get { defaults.object(forKey: Keys.notifyOnRefusal) as? Bool ?? true }
-        set { defaults.set(newValue, forKey: Keys.notifyOnRefusal) }
+        set {
+            defaults.set(newValue, forKey: Keys.notifyOnRefusal)
+            notifyChange()
+        }
+    }
+    
+    private func notifyChange() {
+        NotificationCenter.default.post(name: .settingsDidChange, object: self)
     }
     
     private init() {

@@ -24,6 +24,34 @@ class MenuBarController {
     init() {
         setupMenuBar()
         setupDragMonitoring()
+        observeSettingsChanges()
+    }
+    
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+    }
+    
+    private func observeSettingsChanges() {
+        NotificationCenter.default.addObserver(
+            forName: .settingsDidChange,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.handleSettingsChange()
+        }
+    }
+    
+    private func handleSettingsChange() {
+        Log.debug("MenuBarController: Settings changed, restarting drag monitoring")
+        
+        // Restart drag monitoring to pick up new settings
+        dragMonitor = nil
+        setupDragMonitoring()
+        
+        // Hide all overlays (they may be disabled now)
+        if !settings.overlayPreviewEnabled {
+            hideAllOverlays()
+        }
     }
     
     private func setupMenuBar() {

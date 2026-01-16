@@ -71,13 +71,13 @@ Example: `- [ ] T012 [P] [US1] Implement SnapDetector in MacSnap/Services/SnapDe
 
 ### Tasks
 
-- [ ] T024 [P] [US1] Implement snap zone detection for left/right/top based on window frame proximity in MacSnap/Services/SnapDetector.swift
-- [ ] T025 [P] [US1] Implement overlay preview window (transparent, no focus steal) in MacSnap/UI/OverlayPreviewWindow.swift
-- [ ] T026 [P] [US1] Implement overlay renderer for target CGRect highlight in MacSnap/UI/OverlayPreviewWindow.swift
-- [ ] T027 [US1] Implement drag lifecycle detection (event-driven preferred; hybrid only while dragging) in MacSnap/Services/DragMonitor.swift
-- [ ] T028 [US1] Wire DragMonitor → SnapDetector → OverlayPreview updates (throttled) in MacSnap/App/MenuBarController.swift
-- [ ] T029 [US1] On drag end, commit snap using LayoutEngine (group size 1) via WindowManager in MacSnap/App/MenuBarController.swift
-- [ ] T030 [US1] If permission missing, refuse snap with non-blocking notification (no frame changes) in MacSnap/App/MenuBarController.swift
+- [X] T024 [P] [US1] Implement snap zone detection for left/right/top based on window frame proximity in MacSnap/Services/SnapDetector.swift
+- [X] T025 [P] [US1] Implement overlay preview window (transparent, no focus steal) in MacSnap/UI/OverlayPreviewWindow.swift
+- [X] T026 [P] [US1] Implement overlay renderer for target CGRect highlight in MacSnap/UI/OverlayPreviewWindow.swift
+- [X] T027 [US1] Implement drag lifecycle detection (event-driven preferred; hybrid only while dragging) in MacSnap/Services/DragMonitor.swift
+- [X] T028 [US1] Wire DragMonitor → SnapDetector → OverlayPreview updates (throttled) in MacSnap/App/MenuBarController.swift
+- [X] T029 [US1] On drag end, commit snap using LayoutEngine (group size 1) via WindowManager in MacSnap/App/MenuBarController.swift
+- [X] T030 [US1] If permission missing, refuse snap with non-blocking notification (no frame changes) in MacSnap/App/MenuBarController.swift
 
 **Checkpoint**: US1 works independently.
 
@@ -96,13 +96,13 @@ Example: `- [ ] T012 [P] [US1] Implement SnapDetector in MacSnap/Services/SnapDe
 
 ### Implementation
 
-- [ ] T033 [P] [US2] Implement GroupManager data model (per-display groups, ordered windowIds) in MacSnap/Services/GroupManager.swift
-- [ ] T034 [US2] Implement proposeJoin logic with intent-based insertion and stable ordering in MacSnap/Services/GroupManager.swift
-- [ ] T035 [US2] Implement strict no-op behavior for >4 and refusal notification hook in MacSnap/Services/GroupManager.swift
-- [ ] T036 [US2] Integrate group membership updates on snap commit in MacSnap/App/MenuBarController.swift
-- [ ] T037 [US2] Compute reflow frames using LayoutEngine for group sizes 2-4 and apply via WindowManager in MacSnap/App/MenuBarController.swift
-- [ ] T038 [US2] Implement optional “snap refused (>4)” notification in MacSnap/Services/NotificationService.swift
-- [ ] T039 [US2] Ensure reflows preserve relative order where possible (stable ordering) in MacSnap/Services/GroupManager.swift
+- [X] T033 [P] [US2] Implement GroupManager data model (per-display groups, ordered windowIds) in MacSnap/Services/GroupManager.swift
+- [X] T034 [US2] Implement proposeJoin logic with intent-based insertion and stable ordering in MacSnap/Services/GroupManager.swift
+- [X] T035 [US2] Implement strict no-op behavior for >4 and refusal notification hook in MacSnap/Services/GroupManager.swift
+- [X] T036 [US2] Integrate group membership updates on snap commit in MacSnap/App/MenuBarController.swift
+- [X] T037 [US2] Compute reflow frames using LayoutEngine for group sizes 2-4 and apply via WindowManager in MacSnap/App/MenuBarController.swift
+- [X] T038 [US2] Implement optional “snap refused (>4)” notification in MacSnap/Services/NotificationService.swift
+- [X] T039 [US2] Ensure reflows preserve relative order where possible (stable ordering) in MacSnap/Services/GroupManager.swift
 
 **Checkpoint**: US2 works independently and deterministically.
 
@@ -116,13 +116,13 @@ Example: `- [ ] T012 [P] [US1] Implement SnapDetector in MacSnap/Services/SnapDe
 
 ### Tasks
 
-- [ ] T040 [US3] Ensure group keying is by DisplayId and not global in MacSnap/Services/GroupManager.swift
-- [ ] T041 [US3] When committing a snap, map the window to display-by-largest-intersection and use that display’s group in MacSnap/App/MenuBarController.swift
-- [ ] T042 [US3] Handle windows moving between displays: remove from old display group on next snap and reassign in MacSnap/Services/GroupManager.swift
-- [ ] T043 [P] [US3] Implement Settings UI toggles (drag snapping, overlay preview) in MacSnap/UI/SettingsView.swift
-- [ ] T044 [P] [US3] Implement Settings UI controls (threshold slider, maximize-removes-from-group, notify-on-refusal) in MacSnap/UI/SettingsView.swift
-- [ ] T045 [US3] Bind SettingsView to UserDefaults-backed Settings model in MacSnap/Domain/Settings.swift
-- [ ] T046 [US3] Apply settings live in DragMonitor/SnapDetector/OverlayPreview pipeline in MacSnap/App/MenuBarController.swift
+- [X] T040 [US3] Ensure group keying is by DisplayId and not global in MacSnap/Services/GroupManager.swift
+- [X] T041 [US3] When committing a snap, map the window to display-by-largest-intersection and use that display’s group in MacSnap/App/MenuBarController.swift
+- [X] T042 [US3] Handle windows moving between displays: remove from old display group on next snap and reassign in MacSnap/Services/GroupManager.swift
+- [X] T043 [P] [US3] Implement Settings UI toggles (drag snapping, overlay preview) in MacSnap/UI/SettingsView.swift
+- [X] T044 [P] [US3] Implement Settings UI controls (threshold slider, maximize-removes-from-group, notify-on-refusal) in MacSnap/UI/SettingsView.swift
+- [X] T045 [US3] Bind SettingsView to UserDefaults-backed Settings model in MacSnap/Domain/Settings.swift
+- [X] T046 [US3] Apply settings live in DragMonitor/SnapDetector/OverlayPreview pipeline in MacSnap/App/MenuBarController.swift
 
 **Checkpoint**: US3 works independently.
 
