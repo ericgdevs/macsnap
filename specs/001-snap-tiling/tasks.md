@@ -91,7 +91,7 @@ Example: `- [ ] T012 [P] [US1] Implement SnapDetector in MacSnap/Services/SnapDe
 
 ### Tests (Required for the layout engine + grouping rules)
 
-- [ ] - [X] T031 [P] [US2] Add unit tests for group ordering rules (left intent → leftmost slot, right intent → rightmost slot) in MacSnapTests/Grouping/GroupManagerTests.swift
+- [X] T031 [P] [US2] Add unit tests for group ordering rules (left intent → leftmost slot, right intent → rightmost slot) in MacSnapTests/Grouping/GroupManagerTests.swift
 - [ ] T032 [P] [US2] Add unit test for strict no-op when adding 5th window (no frames changed) in MacSnapTests/Grouping/GroupManagerTests.swift
 
 ### Implementation
